@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج الأذكار</title>
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --text-color: #1a1a1a;
+            --card-color: #ffffff;
+            --btn-color: #00796b;
+            --btn-text-color: #ffffff;
+        }
+        body.dark {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-color: #1e1e1e;
+            --btn-color: #4db6ac;
+            --btn-text-color: #000000;
+        }
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: 0.3s;
+            font-size: 22px;
+            line-height: 1.8;
+        }
+        header {
+            text-align: center;
+            padding: 25px;
+            background: var(--btn-color);
+            color: var(--btn-text-color);
+        }
+        header h1 {
+            font-size: 40px;
+            margin: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 25px;
+        }
+        .buttons button, .toggle {
+            padding: 15px 25px;
+            margin: 8px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--btn-color);
+            color: var(--btn-text-color);
+            font-size: 20px;
+            transition: 0.2s;
+        }
+        .buttons button:hover, .toggle:hover {
+            opacity: 0.8;
+        }
+        .azkar-box {
+            background: var(--card-color);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            display: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .azkar-box h3 {
+            margin-top: 0;
+            font-size: 28px;
+            color: var(--btn-color);
+        }
+        .zikr {
+            padding: 12px 0;
+            border-bottom: 1px solid #ccc;
+            font-size: 22px;
+        }
+        .counter {
+            text-align: center;
+            margin-top: 35px;
+        }
+        .counter span {
+            font-size: 60px;
+            display: block;
+            margin: 20px 0;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 32px; }
+            .buttons button { width: 100%; font-size: 18px; }
+            .zikr { font-size: 20px; }
+            .counter span { font-size: 48px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📿 برنامج أذكار المسلم</h1>
+    <button class="toggle" onclick="toggleMode()">🌙 / ☀️</button>
+</header>
+
+<div class="container">
+    <div class="buttons">
+        <button onclick="showAzkar('morning')">أذكار الصباح</button>
+        <button onclick="showAzkar('evening')">أذكار المساء</button>
+        <button onclick="showAzkar('prayer')">أذكار بعد الصلاة</button>
+    </div>
+
+    <div id="morning" class="azkar-box">
+        <h3>أذكار الصباح</h3>
+        <div class="zikr">سبحان الله وبحمده (100 مرة)</div>
+        <div class="zikr">رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا</div>
+        <div class="zikr">اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك المصير</div>
+        <div class="zikr">أصبحنا على فطرة الإسلام وعلى كلمة الإخلاص وعلى دين نبينا محمد ﷺ</div>
+        <div class="zikr">أستودعك نفسي وعقلي وقلبي ومالي وأهلي وكل ما أحب</div>
+        <div class="zikr">اللهم إني أسألك خير هذا اليوم فتحه ونصره ونوره وبركته وهداه</div>
+        <div class="zikr">اللهم اجعل يومي هذا خيرًا لي في ديني ودنياي وأهلي ومالي</div>
+        <div class="zikr">أصبحنا وأصبح الملك لله والحمد لله لا إله إلا الله وحده لا شريك له</div>
+        <div class="zikr">سبحان الله والحمد لله ولا إله إلا الله والله أكبر</div>
+        <div class="zikr">اللهم اجعلني من الذين يستمعون القول فيتبعون أحسنه</div>
+        <div class="zikr">اللهم ارزقني حبك وحب من يحبك وحب كل عمل يقربني إليك</div>
+        <div class="zikr">اللهم احفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي وأعوذ بعظمتك أن أغتال من تحتي</div>
+    </div>
+
+    <div id="evening" class="azkar-box">
+        <h3>أذكار المساء</h3>
+        <div class="zikr">أعوذ بكلمات الله التامات من شر ما خلق</div>
+        <div class="zikr">بسم الله الذي لا يضر مع اسمه شيء</div>
+        <div class="zikr">اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت</div>
+        <div class="zikr">اللهم إني أمسيت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك بأنك أنت الله لا إله إلا أنت</div>
+        <div class="zikr">سبحان الله وبحمده سبحان الله العظيم</div>
+        <div class="zikr">اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي</div>
+        <div class="zikr">اللهم إني أعوذ بك من الكفر والفقر وعذاب القبر</div>
+        <div class="zikr">اللهم اجعلني من المستغفرين الذاكرين الشاكرين</div>
+        <div class="zikr">اللهم ارزقني طاعة مستمرة ورضاك الدائم</div>
+        <div class="zikr">اللهم اجعل لي نورًا في قلبي ونورًا في قبري ونورًا في سمعي وبصري</div>
+        <div class="zikr">اللهم إني أعوذ بك من قلب لا يخشع ومن دعاء لا يُسمع ومن نفس لا تشبع</div>
+        <div class="zikr">اللهم اجعل آخر كلامي من الدنيا شهادة أن لا إله إلا الله</div>
+    </div>
+
+    <div id="prayer" class="azkar-box">
+        <h3>أذكار بعد الصلاة</h3>
+        <div class="zikr">سبحان الله 33 - الحمد لله 33 - الله أكبر 34</div>
+        <div class="zikr">لا إله إلا الله وحده لا شريك له</div>
+        <div class="zikr">اللهم صل وسلم على نبينا محمد وعلى آله وصحبه أجمعين</div>
+        <div class="zikr">أستغفر الله العظيم وأتوب إليه</div>
+        <div class="zikr">رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا</div>
+        <div class="zikr">سبحان الله وبحمده سبحان الله العظيم</div>
+        <div class="zikr">اللهم اجعل عملي خالصًا لوجهك الكريم</div>
+        <div class="zikr">اللهم اجعلني من الذين يدخلون الجنة بلا حساب</div>
+        <div class="zikr">اللهم ارحمني إذا غربت عن الدنيا</div>
+        <div class="zikr">اللهم اجعل قلبي خاشعًا ولساني ذاكرًا</div>
+        <div class="zikr">اللهم اجعل عملي خالصًا لا رياء فيه</div>
+        <div class="zikr">اللهم اجعلني من عبادك الصالحين في الدنيا والآخرة</div>
+        <div class="zikr">اللهم اجعلني من الذين يذكرونك في السر والعلن</div>
+        <div class="zikr">سبحان الله والحمد لله ولا إله إلا الله والله أكبر</div>
+    </div>
+
+    <div class="counter">
+        <h3>🔢 عداد التسبيح</h3>
+        <span id="count">0</span>
+         <button onclick="increase()" style="font-size:28px; padding:18px 30px;">تسبيح</button>
+         <button onclick="reset()" style="font-size:28px; padding:18px 30px;">إعادة</button>
+    </div>
+</div>
+
+<footer>
+    <p>صدقة جارية على روح أموات المسلمين 🤍</p>
+</footer>
+
+<script>
+    function showAzkar(id) {
+        document.querySelectorAll('.azkar-box').forEach(box => box.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+    }
+
+    let count = localStorage.getItem('tasbeeh') ? parseInt(localStorage.getItem('tasbeeh')) : 0;
+    document.getElementById('count').innerText = count;
+
+    function increase() {
+        count++;
+        localStorage.setItem('tasbeeh', count);
+        document.getElementById('count').innerText = count;
+    }
+    function reset() {
+        count = 0;
+        localStorage.setItem('tasbeeh', count);
+        document.getElementById('count').innerText = count;
+    }
+
+    function toggleMode() {
+        document.body.classList.toggle('dark');
+    }
+</script>
+
+</body>
+</html>
